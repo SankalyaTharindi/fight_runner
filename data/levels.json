@@ -1,0 +1,40 @@
+{
+  "levels": [
+    {
+      "id": 1,
+      "name": "Beginner",
+      "difficulty": 1,
+      "enemy_health": 60,
+      "enemy_speed": 2,
+      "rewards": {
+        "stars": 1,
+        "gems": 10,
+        "xp": 100
+      }
+    },
+    {
+      "id": 2,
+      "name": "Intermediate",
+      "difficulty": 2,
+      "enemy_health": 80,
+      "enemy_speed": 3,
+      "rewards": {
+        "stars": 2,
+        "gems": 25,
+        "xp": 200
+      }
+    },
+    {
+      "id": 3,
+      "name": "Advanced",
+      "difficulty": 3,
+      "enemy_health": 100,
+      "enemy_speed": 4,
+      "rewards": {
+        "stars": 3,
+        "gems": 50,
+        "xp": 300
+      }
+    }
+  ]
+}

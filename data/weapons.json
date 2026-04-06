@@ -1,0 +1,40 @@
+{
+  "weapons": [
+    {
+      "id": "punch",
+      "name": "Punch",
+      "damage": 10,
+      "speed": 80,
+      "cost": 0,
+      "unlocked": true,
+      "description": "Basic punch attack"
+    },
+    {
+      "id": "sword",
+      "name": "Sword",
+      "damage": 25,
+      "speed": 60,
+      "cost": 100,
+      "unlocked": false,
+      "description": "Classic sword - balanced damage and speed"
+    },
+    {
+      "id": "axe",
+      "name": "Axe",
+      "damage": 35,
+      "speed": 40,
+      "cost": 250,
+      "unlocked": false,
+      "description": "Heavy axe - high damage, slow attack"
+    },
+    {
+      "id": "spear",
+      "name": "Spear",
+      "damage": 20,
+      "speed": 75,
+      "cost": 150,
+      "unlocked": false,
+      "description": "Fast spear - good for quick combos"
+    }
+  ]
+}
