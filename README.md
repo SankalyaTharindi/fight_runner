@@ -41,9 +41,9 @@ This project teaches:
 
 1. ✅ Basic game window and game loop
 2. ✅ Player character with movement
-3. ⬜ Attack system
-4. ⬜ Enemy AI
-5. ⬜ Health/damage system
+3. ✅ Obstacle system (Fireballs)
+4. ✅ Coin collection system
+5. ✅ Jewel collection system
 6. ⬜ Level system
 7. ⬜ Weapon unlocking
 8. ⬜ Points/stars/gems system

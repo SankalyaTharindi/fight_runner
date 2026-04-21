@@ -77,8 +77,8 @@ class Player:
         self.width = 60
         self.height = 115
         
-        # Load animations from enemy sprites (facing right - no mirror)
-        sprite_dir = os.path.join(os.path.dirname(__file__), '..', 'assets', 'sprites', 'enemy')
+        # Load animations from player sprites (facing right - no mirror)
+        sprite_dir = os.path.join(os.path.dirname(__file__), '..', 'assets', 'sprites', 'player')
         
         self.animations = {}
         

@@ -37,7 +37,7 @@ Open the files in order and read the comments:
 
 1. src/game.py         - The main game loop (start here!)
 2. src/player.py       - The player character class
-3. src/enemy.py        - The enemy AI
+3. src/obstacle.py     - Fireball obstacles
 4. src/ui.py           - UI/menu rendering
 5. src/weapon.py       - Weapon system (not yet used in game)
 
@@ -93,7 +93,7 @@ STEP 7: Common Modifications to Try
    Change to: self.color = (255, 100, 50)
 
 2. Change the difficulty:
-   In enemy.py, find: self.speed = 3
+   In obstacle.py, find: self.speed = 6
    Change to: self.speed = 5
 
 3. Change the damage:
