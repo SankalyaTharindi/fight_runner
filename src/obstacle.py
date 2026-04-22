@@ -9,7 +9,7 @@ import random
 class Fireball:
     """Single fireball obstacle"""
 
-    def __init__(self, x, y, speed=6):
+    def __init__(self, x, y, speed=5):
         self.x = x
         self.y = y
         self.radius = 15
@@ -106,7 +106,7 @@ class ObstacleManager:
         # Difficulty progression
         self.distance = 0
 
-    def update(self, camera_x, distance):
+    def update(self, camera_x, distance, has_enemies=False):
         """Update all obstacles and manage spawning"""
         self.distance = distance
 
@@ -115,11 +115,12 @@ class ObstacleManager:
         difficulty_reduction = int(distance / 700) * 2
         self.spawn_interval = max(40, base_interval - difficulty_reduction) + random.randint(10, 25)
 
-        # Spawn new obstacles
-        self.spawn_counter += 1
-        if self.spawn_counter >= self.spawn_interval:
-            self.spawn_counter = 0
-            self.spawn_obstacle(camera_x)
+        # Only spawn obstacles if no enemies are present
+        if not has_enemies:
+            self.spawn_counter += 1
+            if self.spawn_counter >= self.spawn_interval:
+                self.spawn_counter = 0
+                self.spawn_obstacle(camera_x)
 
         # Update obstacles
         for obstacle in self.obstacles:
