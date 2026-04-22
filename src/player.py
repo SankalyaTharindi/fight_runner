@@ -87,8 +87,14 @@ class Player:
                 os.path.join(sprite_dir, 'RUN.png'),
                 fps=16, scale=1.2
             )
+            # Load attack animation
+            self.animations['attack'] = AnimatedSprite(
+                os.path.join(sprite_dir, 'ATTACK 1.png'),
+                fps=15, scale=1.2
+            )
         except:
             self.animations['run'] = None
+            self.animations['attack'] = None
         
         self.current_animation = 'run'
         
@@ -100,10 +106,23 @@ class Player:
         self.gravity = 0.8
         self.jump_power = -15
         self.ground_y = 500
+        
+        # Attack properties
+        self.is_attacking = False
+        self.attack_cooldown = 0
+        self.attack_duration = 15
     
     def jump(self):
         if self.y >= self.ground_y - self.height:
             self.velocity_y = self.jump_power
+    
+    def attack(self):
+        """Player attacks"""
+        if self.attack_cooldown <= 0:
+            self.is_attacking = True
+            self.attack_cooldown = 30
+            if 'attack' in self.animations:
+                self.animations['attack'].current_frame = 0
     
     def update(self):
         # Auto-run right
@@ -117,14 +136,38 @@ class Player:
             self.y = self.ground_y - self.height
             self.velocity_y = 0
         
+        # Update attack cooldown
+        if self.attack_cooldown > 0:
+            self.attack_cooldown -= 1
+            if self.attack_cooldown <= self.attack_duration:
+                self.is_attacking = False
+        
         # Update animation
-        if self.animations.get('run'):
+        if self.is_attacking and 'attack' in self.animations:
+            self.animations['attack'].update()
+            self.current_animation = 'attack'
+        elif self.animations.get('run'):
             self.animations['run'].update()
+            self.current_animation = 'run'
     
     def draw(self, surface, screen_x):
-        anim = self.animations.get('run')
-        if anim:
+        if self.is_attacking and 'attack' in self.animations:
+            anim = self.animations['attack']
             frame = anim.get_frame()
             if frame:
-                # Draw WITHOUT mirroring (facing right)
                 surface.blit(frame, (screen_x, self.y))
+        else:
+            anim = self.animations.get('run')
+            if anim:
+                frame = anim.get_frame()
+                if frame:
+                    # Draw WITHOUT mirroring (facing right)
+                    surface.blit(frame, (screen_x, self.y))
+    
+    def get_rect(self):
+        """Get collision rect"""
+        return pygame.Rect(self.x - self.width // 2, self.y, self.width, self.height)
+    
+    def get_attack_rect(self):
+        """Get attack range rect (extends to the right)"""
+        return pygame.Rect(self.x, self.y, self.width * 1.5, self.height)

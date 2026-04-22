@@ -8,7 +8,7 @@ class Level:
     
     def __init__(self):
         self.current_level = 1
-        self.level_distance_goal = 30000  # 30km per level
+        self.level_distance_goal = 15000  # 15km per level
         self.distance_in_level = 0  # Distance traveled in current level
         self.total_distance = 0  # Total distance across all levels
         self.cumulative_score = 0  # Score carries forward

@@ -19,10 +19,10 @@ class Jewel:
         
         # Jewel color and point values
         self.colors = {
-            "ruby": {"color": (220, 20, 60), "outline": (255, 100, 100), "points": 50},
-            "emerald": {"color": (0, 200, 100), "outline": (150, 255, 150), "points": 75},
-            "sapphire": {"color": (20, 60, 220), "outline": (100, 150, 255), "points": 100},
-            "diamond": {"color": (255, 255, 255), "outline": (200, 200, 255), "points": 150}
+            "ruby": {"color": (220, 20, 60), "outline": (255, 100, 100), "points": 1},
+            "emerald": {"color": (0, 200, 100), "outline": (150, 255, 150), "points": 2},
+            "sapphire": {"color": (20, 60, 220), "outline": (100, 150, 255), "points": 3},
+            "diamond": {"color": (255, 255, 255), "outline": (200, 200, 255), "points": 4}
         }
         
         if jewel_type not in self.colors:
@@ -112,7 +112,7 @@ class JewelManager:
         # Difficulty progression
         self.distance = 0
 
-    def update(self, camera_x, distance):
+    def update(self, camera_x, distance, has_enemies=False):
         """Update all jewels and manage spawning"""
         self.distance = distance
 
@@ -121,11 +121,12 @@ class JewelManager:
         difficulty_reduction = int(distance / 2000) * 5  # Very slow difficulty increase
         self.spawn_interval = max(150, base_interval - difficulty_reduction) + random.randint(20, 50)
 
-        # Spawn new jewels
-        self.spawn_counter += 1
-        if self.spawn_counter >= self.spawn_interval:
-            self.spawn_counter = 0
-            self.spawn_jewel(camera_x)
+        # Only spawn jewels if no enemies are present
+        if not has_enemies:
+            self.spawn_counter += 1
+            if self.spawn_counter >= self.spawn_interval:
+                self.spawn_counter = 0
+                self.spawn_jewel(camera_x)
 
         # Update jewels
         for jewel in self.jewels:

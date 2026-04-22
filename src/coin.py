@@ -93,7 +93,7 @@ class CoinManager:
         # Difficulty progression
         self.distance = 0
 
-    def update(self, camera_x, distance):
+    def update(self, camera_x, distance, has_enemies=False):
         """Update all coins and manage spawning"""
         self.distance = distance
 
@@ -102,11 +102,12 @@ class CoinManager:
         difficulty_reduction = int(distance / 1000) * 3
         self.spawn_interval = max(50, base_interval - difficulty_reduction) + random.randint(5, 15)
 
-        # Spawn new coins
-        self.spawn_counter += 1
-        if self.spawn_counter >= self.spawn_interval:
-            self.spawn_counter = 0
-            self.spawn_coin(camera_x)
+        # Only spawn coins if no enemies are present
+        if not has_enemies:
+            self.spawn_counter += 1
+            if self.spawn_counter >= self.spawn_interval:
+                self.spawn_counter = 0
+                self.spawn_coin(camera_x)
 
         # Update coins
         for coin in self.coins:
